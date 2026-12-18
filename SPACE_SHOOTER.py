@@ -3,6 +3,10 @@ from pygame import mixer
 from pygame.locals import *
 import random
 import math
+import os
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+ASSET_DIR = os.path.join(BASE_DIR, "assets")
 
 pygame.init()
 pygame.mixer.pre_init(44100, -16, 2, 512)
@@ -44,56 +48,63 @@ def safe_load_sound(path, default_volume=0.1):
 def safe_load_image(path, size=None):
     try:
         img = pygame.image.load(path).convert_alpha()
+
         if size:
             img = pygame.transform.scale(img, size)
+
         return img
-    except Exception:
+
+    except Exception as e:
+        print(f"[IMAGE ERROR] {path}")
+        print(f"[DETAIL] {e}")
+
         default_size = size if size else (40, 40)
         surf = pygame.Surface(default_size, pygame.SRCALPHA)
-        surf.fill((0, 0, 255, 255)) 
+        surf.fill((0, 0, 255, 255))
+
         return surf
 
-explosion_sound = safe_load_sound("Tugas/SPACESHIP SHOOTER/assets/explosion.wav", 0.12)
-explosion2_sound = safe_load_sound("Tugas/SPACESHIP SHOOTER/assets/explosion2.wav", 0.25)
-laser_sound = safe_load_sound("Tugas/SPACESHIP SHOOTER/assets/laser.wav", 0.08)
+explosion_sound = safe_load_sound(os.path.join(ASSET_DIR, "explosion.wav"), 0.12)
+explosion2_sound = safe_load_sound(os.path.join(ASSET_DIR, "explosion2.wav"), 0.25)
+laser_sound = safe_load_sound(os.path.join(ASSET_DIR, "laser.wav"), 0.08)
 
-win_sound = safe_load_sound("Tugas/SPACESHIP SHOOTER/assets/win.wav", 0.6) 
-lose_sound = safe_load_sound("Tugas/SPACESHIP SHOOTER/assets/game-over.wav", 0.4) 
-click_sound = safe_load_sound("Tugas/SPACESHIP SHOOTER/assets/click.wav", 0.1)
-item_sound = safe_load_sound("Tugas/SPACESHIP SHOOTER/assets/item.wav", 0.2)
-rocket_exp_sound = safe_load_sound("Tugas/SPACESHIP SHOOTER/assets/rocket-exp.mp3", 0.5)
-boss_rocket_sound = safe_load_sound("Tugas/SPACESHIP SHOOTER/assets/boss-rocket.mp3", 0.5)
+win_sound = safe_load_sound(os.path.join(ASSET_DIR, "win.wav"), 0.6)
+lose_sound = safe_load_sound(os.path.join(ASSET_DIR, "game-over.wav"), 0.4)
+click_sound = safe_load_sound(os.path.join(ASSET_DIR, "click.wav"), 0.1)
+item_sound = safe_load_sound(os.path.join(ASSET_DIR, "item.wav"), 0.2)
+rocket_exp_sound = safe_load_sound(os.path.join(ASSET_DIR, "rocket-exp.mp3"), 0.5)
+boss_rocket_sound = safe_load_sound(os.path.join(ASSET_DIR, "boss-rocket.mp3"), 0.5)
 
-BG_PATH = "Tugas/SPACESHIP SHOOTER/assets/bg.png" 
+BG_PATH = os.path.join(ASSET_DIR, "bg.png")
 
-player_img = safe_load_image("Tugas/SPACESHIP SHOOTER/assets/Space_ship.png", size=(60, 60))
-bullet_img = safe_load_image("Tugas/SPACESHIP SHOOTER/assets/bullet.png", size=(10, 40)) 
-alien_bullet_img = safe_load_image("Tugas/SPACESHIP SHOOTER/assets/alien_bullet.png", size=(10, 40))
+player_img = safe_load_image(os.path.join(ASSET_DIR, "Space_ship.png"), size=(60, 60))
+bullet_img = safe_load_image(os.path.join(ASSET_DIR, "bullet.png"), size=(10, 40))
+alien_bullet_img = safe_load_image(os.path.join(ASSET_DIR, "alien_bullet.png"), size=(10, 40))
 
 ALIEN_SIZE = (60, 60) 
-alien_img_1 = safe_load_image("Tugas/SPACESHIP SHOOTER/assets/Enemy1.png", size=ALIEN_SIZE) 
-alien_img_2 = safe_load_image("Tugas/SPACESHIP SHOOTER/assets/Enemy2.png", size=ALIEN_SIZE)
-alien_img_3 = safe_load_image("Tugas/SPACESHIP SHOOTER/assets/Enemy3.png", size=ALIEN_SIZE)
+alien_img_1 = safe_load_image(os.path.join(ASSET_DIR, "Enemy1.png"), size=ALIEN_SIZE) 
+alien_img_2 = safe_load_image(os.path.join(ASSET_DIR, "Enemy2.png"), size=ALIEN_SIZE)
+alien_img_3 = safe_load_image(os.path.join(ASSET_DIR, "Enemy3.png"), size=ALIEN_SIZE)
 alien_img = alien_img_1 
 
-boss_img_base = safe_load_image("Tugas/SPACESHIP SHOOTER/assets/Boss.png")
+boss_img_base = safe_load_image(os.path.join(ASSET_DIR, "Boss.png"))
 boss_img = pygame.transform.scale(boss_img_base, (160, 160)) 
 
 BOSS_ROCKET_SIZE = (60, 60)
-boss_rocket_img = safe_load_image("Tugas/SPACESHIP SHOOTER/assets/boss_rocket.png", size=BOSS_ROCKET_SIZE) 
+boss_rocket_img = safe_load_image(os.path.join(ASSET_DIR, "boss_rocket.png"), size=BOSS_ROCKET_SIZE) 
 
 bg = safe_load_image(BG_PATH, (SCREEN_WIDTH, SCREEN_HEIGHT))
 
 exp_imgs = []
 for n in range(1, 6):
-    exp_imgs.append(safe_load_image(f"Tugas/SPACESHIP SHOOTER/assets/exp{n}.png"))
+    exp_imgs.append(safe_load_image(os.path.join(ASSET_DIR, f"exp{n}.png")))
 
 POWERUP_SIZE = (40, 40)
 powerup_images = {
-    "speed": safe_load_image("Tugas/SPACESHIP SHOOTER/assets/Weapon_drop.png", POWERUP_SIZE),
-    "triple": safe_load_image("Tugas/SPACESHIP SHOOTER/assets/Weapon_drop.png", POWERUP_SIZE),
-    "five": safe_load_image("Tugas/SPACESHIP SHOOTER/assets/Weapon_drop.png", POWERUP_SIZE),
-    "heal": safe_load_image("Tugas/SPACESHIP SHOOTER/assets/Heart_restore.png", POWERUP_SIZE)
+    "speed": safe_load_image(os.path.join(ASSET_DIR, "Weapon_drop.png"), POWERUP_SIZE),
+    "triple": safe_load_image(os.path.join(ASSET_DIR, "Weapon_drop.png"), POWERUP_SIZE),
+    "five": safe_load_image(os.path.join(ASSET_DIR, "Weapon_drop.png"), POWERUP_SIZE),
+    "heal": safe_load_image(os.path.join(ASSET_DIR, "Heart_restore.png"), POWERUP_SIZE)
 }
 
 game_state = "menu"
@@ -140,9 +151,9 @@ quit_rect = pygame.Rect(center_x - btn_w//2, 415 - btn_h//2, btn_w, btn_h)
 credit_w_img, credit_h_img = 130, 40 
 credits_rect = pygame.Rect(SCREEN_WIDTH - 140, 20, credit_w_img, credit_h_img)
 
-play_btn_img = safe_load_image("Tugas/SPACESHIP SHOOTER/assets/Play.png", (btn_w, btn_h))
-exit_btn_img = safe_load_image("Tugas/SPACESHIP SHOOTER/assets/Exit.png", (btn_w, btn_h))
-credit_btn_img = safe_load_image("Tugas/SPACESHIP SHOOTER/assets/Credit.png", (credit_w_img, credit_h_img))
+play_btn_img = safe_load_image(os.path.join(ASSET_DIR, "Play.png"), (btn_w, btn_h))
+exit_btn_img = safe_load_image(os.path.join(ASSET_DIR, "Exit.png"), (btn_w, btn_h))
+credit_btn_img = safe_load_image(os.path.join(ASSET_DIR, "Credit.png"), (credit_w_img, credit_h_img))
 
 pause_rect = pygame.Rect(SCREEN_WIDTH - 60, 20, 40, 40)
 back_rect = pygame.Rect(20, 20, 100, 40)
